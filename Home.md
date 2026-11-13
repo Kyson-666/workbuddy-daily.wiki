@@ -10,10 +10,10 @@
 
 ## 当前版本
 
-**v1.0.1**（2026-11-13）— 新增 DuMate（百度搭子）平台与浏览器扩展登录。
+**v1.0.3**（2026-11-13）— 修复扩展「登录第二个账号时页面刚打开就被关掉」。
 
 ```bash
-docker pull ghcr.io/kyson-666/workbuddy-daily:v1.0.1
+docker pull ghcr.io/kyson-666/workbuddy-daily:v1.0.3
 ```
 
 ## 内置平台
