@@ -10,10 +10,10 @@
 
 ## 当前版本
 
-**v1.0.3**（2026-11-13）— 修复扩展「登录第二个账号时页面刚打开就被关掉」。
+**v1.1.1**（2026-12-03）— 修复成长中心「派 Buddy」的时长显示。
 
 ```bash
-docker pull ghcr.io/kyson-666/workbuddy-daily:v1.0.3
+docker pull ghcr.io/kyson-666/workbuddy-daily:v1.1.1
 ```
 
 ## 内置平台
@@ -21,9 +21,13 @@ docker pull ghcr.io/kyson-666/workbuddy-daily:v1.0.3
 | 平台 | 登录方式 | 签到方式 |
 |---|---|---|
 | Trae | 抖音扫码（本机访问全自动回调） | 官方签到接口 |
-| WorkBuddy | 微信扫码 | 官方签到接口 |
+| WorkBuddy | 微信扫码 | 官方签到接口；可选成长中心自动领奖 |
 | Qoder | 官方页面登录（PKCE 设备登录） | 活动领取接口 |
-| **DuMate** | **浏览器扩展（用户只登录）** | **Cookie 认证，每日 +500 积分** |
+| DuMate（百度搭子） | 控制台粘贴 Cookie | Cookie 认证，每日 +500 积分 |
+
+> **WorkBuddy 成长中心**（`WB_GROWTH_ENABLED=on`，默认关闭）：签到之后自动领旅行礼物、
+> 每日/等级任务、新手礼包与补偿、活动奖励、连登兑换，开盲盒与能量盒，最后派 Buddy 旅行。
+> 复用同一次令牌刷新，不额外刷新；任何失败都不影响签到。详见[配置与定时任务](配置与定时任务)。
 
 ## 从这里开始
 
@@ -32,7 +36,7 @@ docker pull ghcr.io/kyson-666/workbuddy-daily:v1.0.3
 | 把服务跑起来 | [快速开始](快速开始) |
 | 添加账号 | [平台接入](平台接入) |
 | 搞懂 DuMate 怎么实现的 | [DuMate 百度搭子](DuMate-百度搭子) |
-| 改配置 / 定时时间 | [配置与定时任务](配置与定时任务) |
+| 改配置 / 定时时间 / 开成长中心 | [配置与定时任务](配置与定时任务) |
 | 查接口 | [接口速查](接口速查) |
 | 出问题了 | [常见问题](常见问题) |
 | 看更新记录 | [版本历史](版本历史) |
@@ -40,7 +44,8 @@ docker pull ghcr.io/kyson-666/workbuddy-daily:v1.0.3
 ## 仓库与镜像
 
 - 源码：[Kyson-666/workbuddy-daily](https://github.com/Kyson-666/workbuddy-daily)
-- 镜像：`ghcr.io/kyson-666/workbuddy-daily`
+- 镜像：`ghcr.io/kyson-666/workbuddy-daily`（`vX.Y.Z` 与 `latest`）
+- 完整更新日志：[CHANGELOG.md](https://github.com/Kyson-666/workbuddy-daily/blob/main/CHANGELOG.md)
 - 上游算法：[ggzhzc/workbuddy-trae-checkin](https://github.com/ggzhzc/workbuddy-trae-checkin)（Cloudflare Worker 版，本仓库是自托管移植，`upstream/` 原样保留）
 
 ## 声明
